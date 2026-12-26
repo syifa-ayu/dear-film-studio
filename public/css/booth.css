@@ -1,0 +1,260 @@
+:root {
+    --wine: #8b2635;
+    --cream: #f5ebdd;
+    --ink: #332822;
+}
+
+/* Base and navigation */
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+}
+
+.navbar {
+    background: #fff8ef;
+    border-bottom: 1px solid #dfcabc;
+}
+
+.navbar a {
+    color: var(--wine);
+    text-decoration: none;
+}
+
+.brand, h1, h2 {
+    font-family: Georgia, serif;
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+header small {
+    letter-spacing: .2em;
+    color: var(--wine);
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-style: italic;
+    color: var(--wine);
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+/* Panels and camera */
+.panel {
+    background: #fffaf3;
+    border: 1px solid #dfcabc;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 24px #593b2310;
+}
+
+.camera {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #332822;
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.camera video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    position: absolute;
+    inset: 0;
+}
+
+#count {
+    position: absolute;
+    font: bold 5rem Georgia;
+    z-index: 2;
+    text-shadow: 0 2px 8px #333;
+}
+
+#hint {
+    z-index: 1;
+}
+
+/* Controls and photo strip */
+.booth-btn {
+    background: var(--wine);
+    color: white;
+    border-radius: 30px;
+}
+
+.booth-btn:hover, .booth-btn:focus {
+    background: #6c1b29;
+    color: white;
+}
+
+.booth-btn:disabled {
+    background: #aa7980;
+    color: white;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+#strip {
+    max-width: 240px;
+    width: 100%;
+    margin: auto;
+    box-shadow: 0 5px 15px #33282230;
+}
+
+/* Landing studio */
+.landing {
+    overflow-x: hidden;
+}
+
+.hero {
+    position: relative;
+    min-height: calc(100vh - 70px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #fff8ed, #e7c9c1);
+}
+
+.hero-center {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 120px 12px;
+}
+
+.hero-center small, .guide-kicker {
+    color: var(--wine);
+    letter-spacing: .18em;
+}
+
+.hero-center h1 {
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: .82;
+    margin: 24px 0;
+}
+
+.start-disc {
+    display: inline-grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--wine);
+    color: white;
+    border: 5px double #f5ebdd;
+    outline: 2px solid var(--wine);
+    text-decoration: none;
+    font: italic 1.5rem Georgia, serif;
+    transition: transform .2s;
+}
+
+.start-disc:hover, .start-disc:focus-visible {
+    color: white;
+    transform: scale(1.06);
+}
+
+.hero-center p {
+    margin: 20px 0 0;
+}
+
+.film-row {
+    position: absolute;
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    opacity: .75;
+    pointer-events: none;
+}
+
+.film-top { top: -28px; left: -30px; transform: rotate(-4deg); }
+.film-bottom { bottom: -32px; left: -60px; transform: rotate(4deg); }
+
+.mini-film {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    background: var(--wine);
+    border: 3px solid #fff4e6;
+    box-shadow: 0 5px 12px #33282230;
+}
+
+.mini-film:nth-child(even) { background: #d9a6ad; }
+.mini-film i {
+    display: grid;
+    place-items: center;
+    width: clamp(42px, 7vw, 95px);
+    height: clamp(52px, 8vw, 110px);
+    background: #e9d3c0;
+    color: var(--wine);
+    font: normal 2rem Georgia, serif;
+}
+
+.guide-card {
+    padding: 22px;
+    border-radius: 22px;
+    background: #f0cdd0;
+    color: var(--ink);
+}
+
+.guide-card:nth-child(3n + 2) { background: #e8d9bc; }
+.guide-card:nth-child(3n) { background: #ddcddd; }
+.guide-symbol { font: 3rem Georgia, serif; color: var(--wine); }
+.guide-card h2 { font-family: Georgia, serif; }
+
+/* Session choices */
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.choice-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 12px 5px;
+    border: 1px solid #c9ad9e;
+    border-radius: 14px;
+    background: #fff7ed;
+    color: #563842;
+    text-align: center;
+    cursor: pointer;
+}
+.choice-card.selected, .choice-card:focus-within, .choice-card:focus-visible {
+    border-color: #8b2635;
+    box-shadow: 0 0 0 2px #8b2635;
+}
+.choice-card input { position: absolute; opacity: 0; }
+.choice-card small { font-size: .7rem; }
+.count-icon { color: #8b2635; font-size: .8rem; }
+.frame-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.frame-preview { display: flex; flex-direction: column; gap: 5px; width: 58px; padding: 5px; }
+.preview-slots { display: flex; flex-direction: column; gap: 3px; }
+.preview-slots i { display: block; aspect-ratio: 4 / 3; background: #e4c3c5; }
+.frame-preview small { font-size: 5px; }
+.choice-card strong { font-size: .85rem; }
+
+/* Capture and Film Lab are separate, centered stages. */
+.studio-stage { max-width: 740px; margin: 0 auto; }
+.studio-stage .camera { width: 100%; }
+.studio-stage .choice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lab-preview { background: #eee1d8; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+.lab-preview #strip { display: block; max-width: 300px; height: auto; }
+@media (max-width: 480px) {
+    .studio-stage .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
